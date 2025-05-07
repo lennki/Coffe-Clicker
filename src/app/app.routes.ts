@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-import { MainPageComponent } from './components/main-page/main.component';
+import { MainComponent } from './components/main-page/main.component';
 
 export const routes: Routes = [
     {
         path: '',
-        component: MainPageComponent,
+        component: MainComponent,
         pathMatch: 'full'
     }
 ];
