@@ -1,0 +1,32 @@
+<mat-sidenav-container class="sidenav-container">
+    <mat-sidenav #sidenav mode="side" opened class="sidenav">
+      <mat-toolbar color="primary" class="sidenav-header">
+        Coffee Clicker
+      </mat-toolbar>
+      <mat-nav-list>
+        <a mat-list-item routerLink="/home" routerLinkActive="active-link">
+          <mat-icon>home</mat-icon>
+          <span>Home</span>
+        </a>
+        <a mat-list-item routerLink="/stats" routerLinkActive="active-link">
+          <mat-icon>bar_chart</mat-icon>
+          <span>Stats</span>
+        </a>
+        <a mat-list-item routerLink="/achievements" routerLinkActive="active-link">
+          <mat-icon>emoji_events</mat-icon>
+          <span>Achievements</span>
+        </a>
+        <a mat-list-item routerLink="/friends" routerLinkActive="active-link">
+          <mat-icon>group</mat-icon>
+          <span>Friends</span>
+        </a>
+        <a mat-list-item routerLink="/settings" routerLinkActive="active-link">
+          <mat-icon>settings</mat-icon>
+          <span>Settings</span>
+        </a>
+      </mat-nav-list>
+    </mat-sidenav>
+    <mat-sidenav-content>
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
