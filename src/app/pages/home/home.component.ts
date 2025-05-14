@@ -5,7 +5,7 @@ import { ToolbarComponent } from '../../components/toolbar/toolbar.component';
 
 @Component({
   selector: 'app-home',
-  imports: [MatToolbarModule, SideNavigationComponent, ToolbarComponent],
+  imports: [MatToolbarModule, SideNavigationComponent,ToolbarComponent ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

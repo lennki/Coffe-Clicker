@@ -1,1 +1,28 @@
-<p>stats works!</p>
+<app-toolbar [title]="'Stats'"></app-toolbar>
+
+<div class="stats-container">
+  <app-title [title]="'Stats'"> </app-title>
+ <app-table>
+  <mat-table [dataSource]="stats" class="mat-elevation-z8">
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef> Name </mat-header-cell>
+      <mat-cell *matCellDef="let stats"> {{ stats.name }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <mat-header-cell *matHeaderCellDef> Description </mat-header-cell>
+      <mat-cell *matCellDef="let stats"> {{ stats.description }} </mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="edit">
+      <mat-header-cell *matHeaderCellDef> Edit </mat-header-cell>
+      <mat-cell *matCellDef="let stats">
+        <button mat-button color="primary" (click)="editStats(stats)">Edit</button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+</app-table>
+</div>
