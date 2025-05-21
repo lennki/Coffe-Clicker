@@ -4,12 +4,13 @@ import { TableComponent } from '../../components/table/table.component';
 import { MatTableModule } from '@angular/material/table';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-friends',
   templateUrl: './friends.component.html',
   styleUrls: ['./friends.component.scss'],
-  imports: [TitleComponent, TableComponent, MatTableModule, MatToolbarModule, ToolbarComponent]
+  imports: [TitleComponent, TableComponent, MatTableModule, MatToolbarModule, ToolbarComponent, CommonModule]
 })
 export class FriendsComponent {
   friends = [

@@ -1,27 +1,23 @@
 <app-toolbar [title]="'Home'"></app-toolbar>
 
-<div style="padding: 20px;">
-  <div style="text-align: center; margin-bottom: 20px;">
+<div class="container py-4">
+  <div class="text-center mb-4">
     <h1>Welcome to Coffee Clicker</h1>
     <p>Track your coffee consumption and stats here!</p>
   </div>
 
-  <div style="display: flex; justify-content: space-around; margin-bottom: 20px;">
-    <div>
-      <h3>Total Clicks</h3> 
-      <p>0</p> 
-    </div>
-    <div>
-      <h3>Coffee Brewed</h3>
-      <p>0 cups</p> 
-    </div>
-    <div>
-      <h3>Achievements</h3>
-      <p>None yet</p> 
+  <div class="row mb-4">
+    <div class="col-md-4" *ngFor="let stat of stats">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3 class="card-title">{{ stat.title }}</h3>
+          <p class="card-text">{{ stat.value }}</p>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div style="text-align: center;">
-    <button mat-raised-button color="accent">Click to Brew Coffee</button>
+  <div class="text-center">
+    <button class="btn btn-accent" (click)="brewCoffee()">Click to Brew Coffee</button>
   </div>
 </div>

@@ -3,10 +3,11 @@ import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { MatTableModule } from '@angular/material/table';
 import { TitleComponent } from '../../components/title/title.component';
 import { TableComponent } from '../../components/table/table.component';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-stats',
-  imports: [ToolbarComponent,TableComponent, MatTableModule, TitleComponent],
+  imports: [ToolbarComponent,TableComponent, MatTableModule, TitleComponent, CommonModule],
   templateUrl: './stats.component.html',
   styleUrl: './stats.component.scss'
 })
