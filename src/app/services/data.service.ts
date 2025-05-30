@@ -5,8 +5,9 @@ import { Observable } from 'rxjs';
 
 export interface IUser {
   id: number;
-  name: string;
-  email: string
+  first_name: string;
+  last_name: string;
+  email: string;
 }
 
 @Injectable({
@@ -14,7 +15,7 @@ export interface IUser {
 })
 export class DataService {
 
-  private baseUrl = 'http://192.168.0.209:8000';
+   baseUrl = 'http://192.168.0.209:8000';
   constructor(private http: HttpClient) {}
 
   getUsers(): Observable<IUser[]> {

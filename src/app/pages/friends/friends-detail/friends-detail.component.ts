@@ -12,7 +12,7 @@ import { IUser, DataService } from '../../../services/data.service';
   styleUrls: ['./friends-detail.component.scss']
 })
 export class FriendsDetailComponent {
-  user: IUser = { id: 0, name: '', email: '' };
+  user: IUser = { id: 0, first_name: '', last_name: '', email: '' };
   isEdit = false;
 
   constructor(
@@ -25,7 +25,7 @@ export class FriendsDetailComponent {
       this.isEdit = true;
       this.dataService.getUserById(+id).subscribe({
         next: (user) => this.user = user,
-        error: () => this.user = { id: 0, name: '', email: '' } // fallback to empty form
+        error: () => this.user = { id: 0, first_name: '', last_name: '', email: '' } // fallback to empty form
       });
     }
   }
