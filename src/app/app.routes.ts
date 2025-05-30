@@ -1,10 +1,30 @@
-import { Routes } from '@angular/router';
-import { MainComponent } from './components/main-page/main.component';
+import { importProvidersFrom, NgModule } from '@angular/core';
+import { provideRouter, RouterModule, Routes } from '@angular/router';
+import { HomeComponent } from './pages/home/home.component';
+import { StatsComponent } from './pages/stats/stats.component';
+import { AchievementsComponent } from './pages/achievements/achievements.component';
+import { SettingsComponent } from './pages/settings/settings.component';
+import { MatButtonModule } from '@angular/material/button';
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { FriendsComponent } from './pages/friends/friends.component';
 
-export const routes: Routes = [
-    {
-        path: '',
-        component: MainComponent,
-        pathMatch: 'full'
-    }
+const routes: Routes = [
+  { path: 'home', component: HomeComponent },
+  { path: 'stats', component: StatsComponent },
+  { path: 'achievements', component: AchievementsComponent },
+  { path: 'settings', component: SettingsComponent },
+  { path: 'friends', component: FriendsComponent},
+  { path: '**', redirectTo: '/home' }, 
+  { path: '', redirectTo: '/home', pathMatch: 'full' }, 
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule],
+})
+export class AppRoutingModule {}
+
+export const appProviders = [
+    provideRouter(routes),
+    importProvidersFrom(MatToolbarModule, MatButtonModule)
 ];

@@ -1,0 +1,16 @@
+.table-container {
+  padding: 16px; /* Abstand zur Side Navigation */
+}
+
+mat-table {
+  width: 100%;
+}
+
+mat-header-cell, mat-cell {
+  padding: 8px;
+  text-align: left;
+}
+
+mat-header-cell {
+  font-weight: bold;
+}

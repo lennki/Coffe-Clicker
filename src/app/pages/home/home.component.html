@@ -1,0 +1,23 @@
+<app-toolbar [title]="'Home'"></app-toolbar>
+
+<div class="container py-4">
+  <div class="text-center mb-4">
+    <h1>Welcome to Coffee Clicker</h1>
+    <p>Track your coffee consumption and stats here!</p>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4" *ngFor="let stat of stats">
+      <div class="card text-center">
+        <div class="card-body">
+          <h3 class="card-title">{{ stat.title }}</h3>
+          <p class="card-text">{{ stat.value }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center">
+    <button class="btn btn-accent" (click)="brewCoffee()">Click to Brew Coffee</button>
+  </div>
+</div>
