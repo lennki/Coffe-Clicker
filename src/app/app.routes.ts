@@ -7,16 +7,21 @@ import { SettingsComponent } from './pages/settings/settings.component';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { FriendsComponent } from './pages/friends/friends.component';
+import { FriendsDetailComponent } from './pages/friends/friends-detail/friends-detail.component';
+
 
 const routes: Routes = [
   { path: 'home', component: HomeComponent },
   { path: 'stats', component: StatsComponent },
   { path: 'achievements', component: AchievementsComponent },
   { path: 'settings', component: SettingsComponent },
-  { path: 'friends', component: FriendsComponent},
-  { path: '**', redirectTo: '/home' }, 
-  { path: '', redirectTo: '/home', pathMatch: 'full' }, 
+  { path: 'friends', component: FriendsComponent },
+  { path: 'friends/new', component: FriendsDetailComponent },      // <--- Add this
+  { path: 'friends/:id', component: FriendsDetailComponent },      // <--- And this
+  { path: '**', redirectTo: '/home' },
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
 ];
+// ...existing code...
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

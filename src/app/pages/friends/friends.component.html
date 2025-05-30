@@ -2,21 +2,27 @@
 
 <div class="container py-4">
   <app-title [title]="'Friends'"></app-title>
+  <div class="mb-3">
+    <button class="btn btn-success" [routerLink]="['/friends/new']">
+      Create Friend
+    </button>
+  </div>
   <div class="table-responsive">
     <table class="table table-striped table-bordered table-hover">
       <thead class="table-primary">
         <tr>
           <th>Name</th>
-          <th>Description</th>
+          <th>ID</th>
           <th>Edit</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let friend of friends">
+        <tr *ngFor="let friend of users">
           <td>{{ friend.name }}</td>
-          <td>{{ friend.description }}</td>
+          <td>{{friend.id}}</td>
+          <td>{{friend.email}}</td>
           <td>
-            <button class="btn btn-sm btn-primary" (click)="editFriend(friend)">Edit</button>
+            <button class="btn btn-sm btn-primary" [routerLink]="['/friends', friend.id]">Edit</button>
           </td>
         </tr>
       </tbody>

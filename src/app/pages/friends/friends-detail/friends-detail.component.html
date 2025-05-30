@@ -1,0 +1,31 @@
+<div class="container py-4">
+  <h2>{{ user?.id ? 'Edit User' : 'Create User' }}</h2>
+  <form #userForm="ngForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input
+        type="text"
+        id="name"
+        class="form-control"
+        name="name"
+        [(ngModel)]="user.name"
+        required
+      />
+    </div>
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input
+        type="email"
+        id="email"
+        class="form-control"
+        name="email"
+        [(ngModel)]="user.email"
+        required
+      />
+    </div>
+  <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid">
+  {{ user?.id ? 'Update' : 'Create' }}
+</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="onCancel()">Cancel</button>
+  </form>
+</div>
