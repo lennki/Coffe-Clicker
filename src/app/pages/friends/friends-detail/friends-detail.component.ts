@@ -2,7 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { IUser, DataService } from '../../../services/data.service';
+import {  DataService } from '../../../services/data.service';
+import { IUser } from '../../../interfaces/user-interface';
 
 @Component({
   selector: 'app-friends-detail',
@@ -12,7 +13,7 @@ import { IUser, DataService } from '../../../services/data.service';
   styleUrls: ['./friends-detail.component.scss']
 })
 export class FriendsDetailComponent {
-  user: IUser = { id: 0, first_name: '', last_name: '', email: '' };
+  user: IUser = { id: 0, first_name: '', last_name: '', email: '', password: '' };
   isEdit = false;
 
   constructor(
@@ -25,7 +26,7 @@ export class FriendsDetailComponent {
       this.isEdit = true;
       this.dataService.getUserById(+id).subscribe({
         next: (user) => this.user = user,
-        error: () => this.user = { id: 0, first_name: '', last_name: '', email: '' } // fallback to empty form
+        error: () => this.user = { id: 0, first_name: '', last_name: '', email: '', password: ''}
       });
     }
   }

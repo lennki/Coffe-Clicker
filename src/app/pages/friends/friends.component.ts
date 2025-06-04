@@ -4,9 +4,9 @@ import { MatTableModule } from '@angular/material/table';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { CommonModule } from '@angular/common';
-import { DataService, IUser } from '../../services/data.service';
-import { HttpClientModule } from '@angular/common/http';
+import { DataService } from '../../services/data.service';
 import { RouterModule } from '@angular/router';
+import { IUser } from '../../interfaces/user-interface';
 
 @Component({
   selector: 'app-friends',
@@ -24,7 +24,7 @@ import { RouterModule } from '@angular/router';
 })
 export class FriendsComponent implements OnInit {
   users: IUser[] = [];
-  displayedColumns: string[] = ['name', 'description', 'edit'];
+  displayedColumns: string[] = ['name', 'description', 'edit', 'password'];
 
   constructor(private dataService: DataService) {}
 

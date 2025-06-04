@@ -2,13 +2,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { IUser } from '../interfaces/user-interface';
 
-export interface IUser {
-  id: number;
-  first_name: string;
-  last_name: string;
-  email: string;
-}
+
 
 @Injectable({
   providedIn: 'root'
