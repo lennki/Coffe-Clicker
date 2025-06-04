@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { DataService, IUser } from './data.service';
+import { DataService,  } from './data.service';
 import { HttpClient } from '@angular/common/http';
+import { IUser } from '../interfaces/user-interface';
 
 @Injectable({
   providedIn: 'root'
