@@ -6,7 +6,7 @@ import { IFeed } from '../../interfaces/feed-interface';
 @Component({
   selector: 'app-feed',
   templateUrl: './feed.component.html',
-  //styleUrls: ['./feed.component.css'],
+  styleUrls: ['./feed.component.css'],
   standalone: true,
   imports: [CommonModule]
 })
