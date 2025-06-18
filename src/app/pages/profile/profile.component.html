@@ -1,0 +1,50 @@
+<!-- Beispiel: profile.component.html -->
+<div class="profile-container">
+  <!-- <div class="profile-picture-section"> -->
+    <!-- <img [src]="profileImageUrl" alt="Profilbild" class="profile-picture"> -->
+    <!-- <input type="file" (change)="onProfileImageChange($event)" accept="image/*"> -->
+  <!-- </div> -->
+
+  <div class="">
+    <p>{{ firstName }}</p>
+    <p>{{ lastName }}</p>
+    <p>{{ birthdate | date:'dd.MM.yyyy' }}</p>
+    <p>{{ email }}</p>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-striped table-bordered table-hover">
+      <!-- <thead class="table-primary">
+        <tr>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>ID</th>
+          <th>E-Mail</th>
+          <th>Edit</th>
+        </tr>
+      </thead> -->
+      <tbody>
+        <tr>
+          <td>{{ firstName }}</td>
+          <td> {{ lastName }}</td>
+          <td>{{ email }}</td>
+          <td>{{ birthdate | date: 'dd.MM.yyyy'}}</td>
+          <!-- <td>
+            <button class="btn btn-sm btn-primary" [routerLink]="['/friends', friend.id]">Edit</button>
+          </td> -->
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- <div class="profile-bio">
+    <label>Bio:</label>
+    <textarea [(ngModel)]="bio"></textarea>
+  </div> -->
+
+  <!-- <div class="profile-coffee">
+    <label>Lieblingskaffeesorte:</label>
+    <select [(ngModel)]="lieblingskaffee">
+      <option *ngFor="let sorte of kaffeesorten" [value]="sorte">{{ sorte }}</option>
+    </select>
+  </div> -->
+</div>
