@@ -6,10 +6,11 @@ import { MatTableModule } from '@angular/material/table';
 import { FormsModule } from '@angular/forms';
 
 @Component({
+  
   selector: 'app-profile',
   imports: [CommonModule, ToolbarComponent, TitleComponent, MatTableModule, FormsModule],
   templateUrl: './profile.component.html',
-  styleUrl: './profile.component.scss'
+  styleUrl: './profile.component.css'
 })
 export class ProfileComponent {
   firstName: string = 'Ella';
@@ -20,6 +21,7 @@ export class ProfileComponent {
   profileImageUrl: string = "assets/images/profile_picture.png";
   coffeeTypes = ['Espresso', 'Cappuccino', 'Latte Macchiato', 'Americano'];
   favoriteCoffee = this.coffeeTypes[0];
+  profilePictureUrl?: string = undefined; // oder setze sie auf einen Bild-URL, wenn vorhanden
 
   editBio(): void {
     console.log('Editing bio');

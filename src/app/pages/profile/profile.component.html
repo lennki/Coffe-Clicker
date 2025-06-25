@@ -1,58 +1,56 @@
 <app-toolbar [title]="'Profile'"></app-toolbar>
 
-<div class="profile-container">
-  <app-title [title]="'Profile'"></app-title>
-  <div class="profile-picture-section">
-    <img src="assets\images\profile_picture.png" alt="Profilbild" class="profile-picture">
-    <!-- <input type="file" (change)="onProfileImageChange($event)" accept="image/*"> -->
-  </div>
+
+
+<div class="profile-picture-section">
+  <ng-container *ngIf="profilePictureUrl; else placeholderIcon">
+    <img [src]="profilePictureUrl" alt="Profilbild" class="profile-picture">
+  </ng-container>
+  <ng-template #placeholderIcon>
+    <div class="profile-picture placeholder-icon">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="#ffb300" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="8" r="4" fill="#ffe082"/>
+        <ellipse cx="12" cy="17" rx="7" ry="5" fill="#ffe082"/>
+        <circle cx="12" cy="8" r="4" stroke="#ffb300" stroke-width="1.5" fill="none"/>
+        <ellipse cx="12" cy="17" rx="7" ry="5" stroke="#ffb300" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+  </ng-template>
 
   <div class="profile-details">
-    <table class="table table-striped table-bordered table-hover">
+    <table>
       <tbody>
         <tr>
+          <th>Vorname</th>
           <td>{{ firstName }}</td>
         </tr>
         <tr>
+          <th>Nachname</th>
           <td>{{ lastName }}</td>
         </tr>
         <tr>
+          <th>E-Mail</th>
           <td>{{ email }}</td>
         </tr>
         <tr>
+          <th>Geburtstag</th>
           <td>{{ birthdate | date: 'dd.MM.yyyy' }}</td>
         </tr>
         <tr>
-          <!-- <td>{{ bio }}</td>
+          <th>Bio</th>
           <td>
-            <button class="btn btn-sm btn-primary" (click)="editBio()">Edit</button>
-          </td> -->
-          <td>
-            <div class="profile-bio">
-              <textarea [(ngModel)]="bio"></textarea>
-            </div>
+            <textarea [(ngModel)]="bio" class="profile-bio"></textarea>
           </td>
         </tr>
         <tr>
-          <div class="profile-coffee">
-            <select [(ngModel)]="favoriteCoffee">
+          <th>Lieblingskaffee</th>
+          <td>
+            <select [(ngModel)]="favoriteCoffee" class="profile-coffee">
               <option *ngFor="let sorte of coffeeTypes" [value]="sorte">{{ sorte }}</option>
             </select>
-          </div>
+          </td>
         </tr>
       </tbody>
     </table>
   </div>
-
-  <!-- <div class="profile-bio">
-    <label>Bio:</label>
-    <textarea [(ngModel)]="bio"></textarea>
-  </div> -->
-
-  <!-- <div class="profile-coffee">
-    <label>Lieblingskaffeesorte:</label>
-    <select [(ngModel)]="lieblingskaffee">
-      <option *ngFor="let sorte of kaffeesorten" [value]="sorte">{{ sorte }}</option>
-    </select>
-  </div> -->
 </div>
