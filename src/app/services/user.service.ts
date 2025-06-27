@@ -12,7 +12,7 @@ export class UserService {
   // Alle User laden
   getUsers(): Observable<IUser[]> {
     const promise = supabase
-      .from('users')
+      .from('profile_views')
       .select('*')
       .then(result => {
         if (result.error) throw result.error;

@@ -1,53 +1,49 @@
-<div class="container py-4">
-  <!-- <h2>{{ user?.user_id ? 'Edit User' : 'Create User' }}</h2> -->
-  <!-- <form #userForm="ngForm" (ngSubmit)="onSubmit()">
-    <div class="mb-3">
-      <label for="first_name" class="form-label">First Name</label>
-      <input
-        type="text"
-        id="first_name"
-        class="form-control"
-        name="first_name"
-        [(ngModel)]="user.first_name"
-        required
-      />
+<div class="profile-container">
+  <div *ngIf="loading" class="profile-loading">Lade Freund...</div>
+  <div *ngIf="error" class="profile-error">{{ error }}</div>
+  <div *ngIf="!loading && friend">
+    <div class="profile-picture-section">
+      <ng-container *ngIf="friend.profile_picture; else placeholderIcon">
+        <img [src]="friend.profile_picture" alt="Profilbild" class="profile-picture" />
+      </ng-container>
+      <ng-template #placeholderIcon>
+        <div class="profile-picture placeholder-icon">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="#ffb300" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="8" r="4" fill="#ffe082"/>
+            <ellipse cx="12" cy="17" rx="7" ry="5" fill="#ffe082"/>
+            <circle cx="12" cy="8" r="4" stroke="#ffb300" stroke-width="1.5" fill="none"/>
+            <ellipse cx="12" cy="17" rx="7" ry="5" stroke="#ffb300" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+      </ng-template>
     </div>
-      <div class="mb-3">
-      <label for="last_name" class="form-label">Last Name</label>
-      <input
-        type="text"
-        id="last_name"
-        class="form-control"
-        name="last_name"
-        [(ngModel)]="user.last_name"
-        required
-      />
+    <div class="profile-details">
+      <table>
+        <tbody>
+          <tr>
+            <th>Vorname</th>
+            <td>{{ friend.first_name }}</td>
+          </tr>
+          <tr>
+            <th>Nachname</th>
+            <td>{{ friend.last_name }}</td>
+          </tr>
+          <tr *ngIf="friend.birthday">
+            <th>Geburtstag</th>
+            <td>{{ friend.birthday | date: 'dd.MM.yyyy' }}</td>
+          </tr>
+          <tr *ngIf="friend.profile_text">
+            <th>Bio</th>
+            <td>
+              <textarea class="profile-bio" [readonly]="true">{{ friend.profile_text }}</textarea>
+            </td>
+          </tr>
+          <tr *ngIf="friend.fav_coffee">
+            <th>Lieblingskaffee</th>
+            <td>{{ friend.fav_coffee }}</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-    <div class="mb-3">
-      <label for="email" class="form-label">E-Mail</label>
-      <input
-        type="email"
-        id="email"
-        class="form-control"
-        name="email"
-        [(ngModel)]="user.email"
-        required
-      />
-    </div>
-      <div class="mb-3">
-      <label for="password" class="form-label">Password</label>
-      <input
-        type="text"
-        id="password"
-        class="form-control"
-        name="password"
-        [(ngModel)]="user.password"
-        required
-      />
-    </div>
-  <button type="submit" class="btn btn-primary" [disabled]="userForm.invalid">
-  {{ user?.id ? 'Update' : 'Create' }}
-</button>
-    <button type="button" class="btn btn-secondary ms-2" (click)="onCancel()">Cancel</button>
-  </form> -->
+  </div>
 </div>
