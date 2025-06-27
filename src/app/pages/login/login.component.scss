@@ -1,0 +1,79 @@
+.login-container {
+  max-width: 420px;
+  margin: 2rem auto;
+  background: #fffbe7;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px #0002;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-title {
+  text-align: center;
+  color: #795548;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  font-size: 2em;
+  font-weight: 700;
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.login-form input {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #ffe082;
+  font-size: 1em;
+  background: #fffde7;
+  transition: border 0.2s;
+}
+
+.login-form input:focus {
+  border: 1.5px solid #ffb300;
+  outline: none;
+}
+
+.login-form button {
+  padding: 0.85rem;
+  border-radius: 8px;
+  border: none;
+  background: #ffb300;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+  box-shadow: 0 1px 4px #0001;
+}
+
+.login-form button:hover {
+  background: #ffa000;
+}
+
+.error {
+  color: #d32f2f;
+  background: #fff3e0;
+  border-radius: 6px;
+  padding: 0.5rem 0.8rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.98em;
+}
+
+@media (max-width: 600px) {
+  .login-container {
+    padding: 1rem 0.5rem;
+  }
+  .login-form {
+    font-size: 0.98em;
+    padding: 0.7rem 0.6rem;
+  }
+}

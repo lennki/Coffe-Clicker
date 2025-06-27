@@ -2,11 +2,6 @@
   <h2>Live Feed</h2>
   <div *ngFor="let feed of feeds" class="feed-event">
     <span class="timestamp">{{ feed.timeString }}</span>
-    <span *ngIf="feed.type === 'coffee'">
-      ☕ {{ feed.user }} hat einen Kaffee getrunken!
-    </span>
-    <span *ngIf="feed.type === 'achievement'">
-      🏆 {{ feed.user }} hat das Achievement "{{ feed.achievement }}" erhalten!
-    </span>
+    <span>{{ feed.message }}</span>
   </div>
 </div>

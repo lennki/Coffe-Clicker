@@ -24,7 +24,7 @@ import { FriendsService } from '../../services/friends.service';
 })
 export class FriendsComponent implements OnInit {
   friends: IFriends[] = [];
-  displayedColumns: string[] = ['name', 'description', 'edit', 'password'];
+  displayedColumns: string[] = ['name', 'description', 'more', 'password'];
   loading = true;
   error?: string;
 
@@ -43,7 +43,7 @@ export class FriendsComponent implements OnInit {
     });
   }
 
-  editFriend(friend: IFriends): void {
-    console.log('Editing friend:', friend);
+  moreFriend(friend: IFriends): void {
+    console.log('more:', friend);
   }
 }

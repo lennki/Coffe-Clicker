@@ -1,7 +1,5 @@
 export interface IFeed {
-    id: number;
-    user: string;
-    type: 'coffee' | 'achievement';
-    timestamp: string;
-    achievement?: string;
+  id: number;
+  message: string;
+  created_at: string; // Timestamp von Supabase
 }

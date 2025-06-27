@@ -8,8 +8,8 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   imports: [CommonModule, FormsModule],
-  templateUrl: './login.component.html'
-})
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss'],})
 export class LoginComponent {
   email = '';
   password = '';
