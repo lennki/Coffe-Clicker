@@ -19,7 +19,7 @@ export class FeedComponent implements OnInit {
   ngOnInit(): void {
     this.feedService.getFeeds().subscribe({
       next: (feeds) => {
-        console.log('Feed-Daten:', feeds); // Debug-Ausgabe
+        console.log('Feed-Daten:', feeds);  
         if (!feeds || feeds.length === 0) {
           console.warn('Keine Feeds gefunden oder Daten leer!');
         }

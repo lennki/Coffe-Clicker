@@ -9,4 +9,5 @@ export interface IUser {
   fav_coffee: string;
   profile_picture: string;
   created_at: Date;
+  fav_coffee_id: number;
 }

@@ -23,8 +23,8 @@ export class ProfileComponent {
   birthday: Date = new Date();
   bio: string = '';
   profileImageUrl: string = "assets/images/profile_picture.png";
-  coffeeTypes: string[] = [];
-  favoriteCoffee = '';
+  coffeeTypes: { id: number, name: string }[] = [];
+  favoriteCoffeeId: number | null = null;
   profilePicture: string = '';
   error?: string;
 
@@ -37,7 +37,7 @@ export class ProfileComponent {
     try {
       this.coffeeService.getCoffeeTypes().subscribe({
         next: (types) => {
-          this.coffeeTypes = types;
+          this.coffeeTypes = types.map((name: string, idx: number) => ({ id: idx + 1, name }));
         },
         error: () => {
           this.error = 'Fehler beim Laden der Kaffeesorten!';
@@ -54,7 +54,8 @@ export class ProfileComponent {
               this.lastName = user.last_name;
               this.birthday = new Date(user.birthday);
               this.bio = user.profile_text;
-              this.favoriteCoffee = user.fav_coffee;
+              const found = this.coffeeTypes.find(c => c.name === user.fav_coffee);
+              this.favoriteCoffeeId = found ? found.id : (this.coffeeTypes[0]?.id ?? 1);
               this.profilePicture = user.profile_picture;
             }
           },
@@ -71,6 +72,47 @@ export class ProfileComponent {
   async logout() {
     await this.auth.signOut();
     this.router.navigate(['/login']);
+  }
+
+  async updateProfile() {
+    try {
+      const { data } = await this.auth.getUser();
+      const userId = data.user?.id;
+      
+      if (userId) {
+        this.userService.getUserById(userId).subscribe({
+          next: (currentUser) => {
+            if (currentUser) {
+              const updatedUser = {
+                ...currentUser,
+                first_name: this.firstName,
+                last_name: this.lastName,
+                birthday: this.birthday,
+                profile_text: this.bio,
+                fav_coffee_id: this.favoriteCoffeeId ?? 1 
+              };
+
+              this.userService.updateUser(updatedUser).subscribe({
+                next: (response) => {
+                  console.log('Profile updated successfully!');
+                },
+                error: (err) => {
+                  this.error = 'Fehler beim Aktualisieren des Profils!';
+                  console.error('Error updating profile:', err);
+                }
+              });
+            }
+          },
+          error: (err) => {
+            this.error = 'Fehler beim Laden der aktuellen Profildaten!';
+            console.error('Error loading current profile:', err);
+          }
+        });
+      }
+    } catch (err) {
+      this.error = 'Fehler beim Aktualisieren des Profils!';
+      console.error('Error updating profile:', err);
+    }
   }
 
   getAvatarUrl(imageName: string): string {

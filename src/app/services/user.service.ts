@@ -10,7 +10,6 @@ import { IBiography } from '../interfaces/biography-interface';
 export class UserService {
   constructor() {}
 
-  // Alle User laden
   getUsers(): Observable<IUser[]> {
     const promise = supabase
       .from('profile_views')
@@ -22,7 +21,6 @@ export class UserService {
     return from(promise);
   }
 
-  // User nach ID laden
   getUserById(user_id: string): Observable<IUser | null> {
     const promise = supabase
       .from('profile_views')
@@ -36,7 +34,6 @@ export class UserService {
     return from(promise);
   }
 
-  // User hinzufügen
   addUser(user: IUser): Observable<IUser> {
     const promise = supabase
       .from('users')
@@ -50,11 +47,16 @@ export class UserService {
     return from(promise);
   }
 
-  // User aktualisieren
   updateUser(user: IUser): Observable<IUser> {
+    const biographyUpdate: any = {
+      user_id: user.user_id,
+      profile_text: user.profile_text,
+      birthday: user.birthday,
+      fav_coffee_id: user.fav_coffee_id
+    };
     const promise = supabase
-      .from('users')
-      .update(user)
+      .from('user_biographies')
+      .update(biographyUpdate)
       .eq('user_id', user.user_id)
       .select()
       .single()

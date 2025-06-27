@@ -25,17 +25,17 @@ export class FriendsDetailComponent implements OnInit {
 
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('id');
-    console.log('ID aus Route:', idParam); // Debug-Ausgabe
+    console.log('ID aus Route:', idParam); 
     if (idParam) {
       this.userService.getUserById(idParam).subscribe({
         next: (friend) => {
-          console.log('Geladener Freund:', friend); // Debug-Ausgabe
+          console.log('Geladener Freund:', friend); 
           this.friend = friend ?? undefined;
           this.profilePicture = friend?.profile_picture;
           this.loading = false;
         },
         error: (err) => {
-          console.error('Fehler beim Laden des Freundes:', err); // Debug-Ausgabe
+          console.error('Fehler beim Laden des Freundes:', err); 
           this.error = 'Fehler beim Laden des Freundes!';
           this.loading = false;
         }

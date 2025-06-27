@@ -22,13 +22,12 @@ export const routes: Routes = [
   { path: 'feed', component: FeedComponent, canActivate: [AuthGuard]  },
   { path: 'profile', component: ProfileComponent, canActivate: [AuthGuard] },
   { path: 'friends', component: FriendsComponent, canActivate: [AuthGuard] },
-  { path: 'friends/new', component: FriendsDetailComponent, canActivate: [AuthGuard] },      // <--- Add this
-  { path: 'friends/:id', component: FriendsDetailComponent, canActivate: [AuthGuard] },      // <--- And this
+  { path: 'friends/new', component: FriendsDetailComponent, canActivate: [AuthGuard] },     
+  { path: 'friends/:id', component: FriendsDetailComponent, canActivate: [AuthGuard] },     
   { path: 'login', component: LoginComponent },
   { path: '**', redirectTo: '/home' },
   { path: '', redirectTo: '/home', pathMatch: 'full' },
 ];
-// ...existing code...
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

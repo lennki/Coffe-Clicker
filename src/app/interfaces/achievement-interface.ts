@@ -3,5 +3,5 @@ export interface IAchievement {
     achievement_id: number;
     title: string;
     description: string;
-    created_at: string; // Timestamp von Supabase
+    created_at: string; 
 }
