@@ -15,10 +15,8 @@ import { supabaseUrl } from '../../services/supabase.client';
   templateUrl: './friends.component.html',
   styleUrls: ['./friends.component.scss'],
   imports: [
-    TitleComponent,
     MatTableModule,
     MatToolbarModule,
-    ToolbarComponent,
     CommonModule,
     RouterModule
   ]
