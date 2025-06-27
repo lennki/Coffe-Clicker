@@ -29,9 +29,9 @@ export class FriendsComponent implements OnInit {
   constructor(private dataService: DataService) {}
 
   ngOnInit(): void {
-    this.dataService.getUsers().subscribe(users => {
-      this.users = users;
-    });
+    // this.dataService.getUsers().subscribe(users => {
+    //   this.users = users;
+    // });
   }
 
   editFriend(friend: any): void {

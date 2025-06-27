@@ -1,4 +1,7 @@
 export interface IFeed {
-    // TODO: insert params
-     id: number
+    id: number;
+    user: string;
+    type: 'coffee' | 'achievement';
+    timestamp: string;
+    achievement?: string;
 }
