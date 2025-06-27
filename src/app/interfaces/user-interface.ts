@@ -10,4 +10,5 @@ export interface IUser {
   profile_picture: string;
   created_at: Date;
   fav_coffee_id: number;
+  coffee_count: number;
 }

@@ -5,7 +5,7 @@
         <th></th>
         <th>First Name</th>
         <th>Last Name</th>
-        <th>ID</th>
+        <th>Coffee Count</th>
         <th>More</th>
       </tr>
     </thead>
@@ -21,7 +21,7 @@
         </td>
         <td>{{ friend.first_name }}</td>
         <td>{{ friend.last_name }}</td>
-        <td>{{ friend.user_id }}</td>
+        <td>{{ friend.coffee_count }}</td>
         <td>
           <button class="btn btn-sm btn-primary" [routerLink]="['/friends', friend.user_id]">
             <span style="font-size:1.1em;">✏️</span> More
