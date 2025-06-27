@@ -1,26 +1,78 @@
-import { Component } from '@angular/core';
-import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
-import { MatTableModule } from '@angular/material/table';
-import { TitleComponent } from '../../components/title/title.component';
-import { TableComponent } from '../../components/table/table.component';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { ToolbarComponent } from '../../components/toolbar/toolbar.component';
+import { TitleComponent } from '../../components/title/title.component';
+import { AuthService } from '../../services/auth.service';
+import { UserService } from '../../services/user.service';
+import { CoffeeService } from '../../services/coffee.service';
+import { StatService } from '../../services/stat.service';
+import { HomeService } from '../../services/home.service';
+import { IUser } from '../../interfaces/user-interface';
 
 @Component({
   selector: 'app-stats',
-  imports: [ToolbarComponent,TableComponent, MatTableModule, TitleComponent, CommonModule],
+  standalone: true,
+  imports: [CommonModule, ToolbarComponent, TitleComponent],
   templateUrl: './stats.component.html',
   styleUrl: './stats.component.scss'
 })
-export class StatsComponent {
- stats = [
-    { name: 'Coffee drank', description: 'How many coffees did you drink today' },
-    { name: 'Drinking streak', description: 'How many days in a row you drank coffee' },
-    { name: 'Alice Johnson', description: 'Fan of cappuccino' },
-  ];
+export class StatsComponent implements OnInit {
+  user?: IUser;
+  favoriteCoffees: any[] = [];
+  totalTodayCount = 0;
+  totalAllTimeCount = 0;
+  error?: string;
 
-  displayedColumns: string[] = ['name', 'description', 'edit'];
+  constructor(
+    private authService: AuthService,
+    private userService: UserService,
+    private coffeeService: CoffeeService,
+    private homeService: HomeService
+  ) {}
 
-  editStats(stat: any): void {
-    console.log('Editing friend:', stat);
+  async ngOnInit() {
+    try {
+      const { data } = await this.authService.getUser();
+      const userId = data.user?.id;
+      if (!userId) {
+        this.error = 'Kein User gefunden!';
+        return;
+      }
+
+      this.userService.getUserById(userId).subscribe({
+        next: (user) => {
+          if (user) {
+            this.user = { ...user, user_id: user.user_id ?? 0, email: data.user?.email ?? '' };
+          } else {
+            this.error = 'Kein User-Datensatz gefunden!';
+          }
+        },
+        error: () => this.error = 'Fehler beim Laden des Users!'
+      });
+
+      this.homeService.getAllTotalCoffeeCount(userId).subscribe({
+        next: (totalCount) => {
+          this.totalAllTimeCount = totalCount?.count ?? 0;
+        },
+        error: () => this.error = 'Fehler beim Laden der Gesamtstatistik!'
+      });
+
+      this.homeService.getDailyCoffeeForUser(userId).subscribe({
+        next: (counts) => {
+          this.totalTodayCount = counts?.coffee_count ?? 0;
+        },
+        error: () => this.error = 'Fehler beim Laden der Statistiken!'
+      });
+
+      this.homeService.getTotalCoffeeType(userId).subscribe({
+        next: (coffeeTypes: any[]) => {
+          this.favoriteCoffees = coffeeTypes;
+        },
+        error: () => this.error = 'Fehler beim Laden der Lieblingskaffees!'
+      });
+
+    } catch (err) {
+      this.error = 'Fehler beim Initialisieren!';
+    }
   }
 }

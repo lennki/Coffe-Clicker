@@ -1,6 +1,7 @@
 export interface IDailyCoffee {
   user_id: string;
-  coffee_count: number;
-  created_at: string; 
-  updated_at: string; 
+  name: string;
+  total_count: number;
+  daily_count:number;
+    coffee_count: number;
 }
