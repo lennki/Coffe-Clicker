@@ -3,8 +3,8 @@
 
 
 <div class="profile-picture-section">
-  <ng-container *ngIf="profilePictureUrl; else placeholderIcon">
-    <img [src]="profilePictureUrl" alt="Profilbild" class="profile-picture">
+  <ng-container *ngIf="profilePicture; else placeholderIcon">
+    <img [src]="getAvatarUrl(profilePicture)" alt="Profile Picture" class="profile-picture">
   </ng-container>
   <ng-template #placeholderIcon>
     <div class="profile-picture placeholder-icon">

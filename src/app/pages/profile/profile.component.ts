@@ -4,11 +4,12 @@ import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { TitleComponent } from "../../components/title/title.component";
 import { MatTableModule } from '@angular/material/table';
 import { FormsModule } from '@angular/forms';
-import { DataService } from '../../services/data.service';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user.service';
 import { CoffeeService } from '../../services/coffee.service';
+import { SupabaseClient } from '@supabase/supabase-js';
+import { supabaseUrl } from '../../services/supabase.client';
 
 @Component({
   
@@ -25,7 +26,7 @@ export class ProfileComponent {
   profileImageUrl: string = "assets/images/profile_picture.png";
   coffeeTypes: string[] = [];
   favoriteCoffee = '';
-  profilePictureUrl?: string = undefined; // oder setze sie auf einen Bild-URL, wenn vorhanden
+  profilePicture: string = '';
   error?: string;
 
   editBio(): void {
@@ -55,7 +56,7 @@ export class ProfileComponent {
               this.birthday = new Date(user.birthday);
               this.bio = user.profile_text;
               this.favoriteCoffee = user.fav_coffee;
-              // this.profilePictureUrl = user.profile_picture_url;
+              this.profilePicture = user.profile_picture;
             }
           },
           error: (err) => {
@@ -71,5 +72,9 @@ export class ProfileComponent {
   async logout() {
     await this.auth.signOut();
     this.router.navigate(['/login']);
+  }
+
+  getAvatarUrl(imageName: string): string {
+    return `${supabaseUrl}/storage/v1/object/public/avatars/${imageName}`;
   }
 }
