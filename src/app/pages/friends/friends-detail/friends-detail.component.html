@@ -3,8 +3,8 @@
   <div *ngIf="error" class="profile-error">{{ error }}</div>
   <div *ngIf="!loading && friend">
     <div class="profile-picture-section">
-      <ng-container *ngIf="friend.profile_picture; else placeholderIcon">
-        <img [src]="friend.profile_picture" alt="Profilbild" class="profile-picture" />
+      <ng-container *ngIf="profilePicture; else placeholderIcon">
+        <img [src]="getAvatarUrl(profilePicture)" alt="Profile Picture" class="profile-picture">
       </ng-container>
       <ng-template #placeholderIcon>
         <div class="profile-picture placeholder-icon">
