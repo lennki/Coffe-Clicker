@@ -5,8 +5,8 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { IFriends } from '../../interfaces/friends-interface';
-import { FriendsService } from '../../services/friends.service';
+import { IUser } from '../../interfaces/user-interface';
+import { UserService } from '../../services/user.service';
 
 @Component({
   selector: 'app-friends',
@@ -23,15 +23,15 @@ import { FriendsService } from '../../services/friends.service';
   ]
 })
 export class FriendsComponent implements OnInit {
-  friends: IFriends[] = [];
+  friends: IUser[] = [];
   displayedColumns: string[] = ['name', 'description', 'more', 'password'];
   loading = true;
   error?: string;
 
-  constructor(private friendsService: FriendsService) {}
+  constructor(private userService: UserService) {}
 
   ngOnInit(): void {
-    this.friendsService.getFriends().subscribe({
+    this.userService.getUsers().subscribe({
       next: (data) => {
         this.friends = data;
         this.loading = false;
@@ -43,7 +43,7 @@ export class FriendsComponent implements OnInit {
     });
   }
 
-  moreFriend(friend: IFriends): void {
+  moreFriend(friend: IUser): void {
     console.log('more:', friend);
   }
 }

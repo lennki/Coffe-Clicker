@@ -7,4 +7,6 @@ export interface IUser {
   profile_text: string;
   birthday: Date;
   fav_coffee: string;
+  profile_picture: string;
+  created_at: Date;
 }
