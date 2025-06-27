@@ -1,4 +1,7 @@
 export interface IAchievement {
-    // TODO: insert params
-    id: number
+    user_id: string;
+    achievement_id: number;
+    title: string;
+    description: string;
+    created_at: string; // Timestamp von Supabase
 }

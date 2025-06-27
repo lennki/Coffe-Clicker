@@ -15,7 +15,7 @@ import { CoffeeService } from '../../services/coffee.service';
   selector: 'app-profile',
   imports: [CommonModule, ToolbarComponent, TitleComponent, MatTableModule, FormsModule],
   templateUrl: './profile.component.html',
-  styleUrl: './profile.component.css'
+  styleUrl: './profile.component.scss'
 })
 export class ProfileComponent {
   firstName: string = '';

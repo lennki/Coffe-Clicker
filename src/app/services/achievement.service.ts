@@ -1,29 +1,36 @@
 import { Injectable } from '@angular/core';
+import { Observable, from } from 'rxjs';
+import { supabase } from './supabase.client';
 import { IAchievement } from '../interfaces/achievement-interface';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { DataService } from './data.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AchievementService {
+  constructor() {}
 
-  constructor(private http: HttpClient, private data: DataService) { }
-  
-    getAchievements(): Observable<IAchievement[]> {
-      return this.http.get<IAchievement[]>(`${this.data.baseUrl}/achievements`);
-    }
-  
-    postAchievement(achievement: IAchievement): Observable<IAchievement> {
-      return this.http.post<IAchievement>(`${this.data.baseUrl}/achievements`, achievement);
-    }
-  
-    getAchievementById(id: number): Observable<IAchievement> {
-    return this.http.get<IAchievement>(`${this.data.baseUrl}/achievements/${id}`);
+  // Alle Achievements laden
+  getAllAchievements(): Observable<IAchievement[]> {
+    const promise = supabase
+      .from('achievements')
+      .select('*')
+      .then(result => {
+        if (result.error) throw result.error;
+        return result.data as IAchievement[];
+      });
+    return from(promise);
   }
-  
-  patchAchievement(achievement: IAchievement): Observable<IAchievement> {
-    return this.http.patch<IAchievement>(`${this.data.baseUrl}/achievements/${achievement.id}`, achievement);
+
+  // Nur die Achievements des aktuellen Nutzers laden
+  getMyAchievements(userId: string): Observable<IAchievement[]> {
+    const promise = supabase
+      .from('my_achievements')
+      .select('*')
+      .eq('user_id', userId)
+      .then(result => {
+        if (result.error) throw result.error;
+        return result.data as IAchievement[];
+      });
+    return from(promise);
   }
 }
