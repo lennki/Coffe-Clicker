@@ -10,6 +10,7 @@ import { FriendsComponent } from './pages/friends/friends.component';
 import { FriendsDetailComponent } from './pages/friends/friends-detail/friends-detail.component';
 import { FeedComponent } from './pages/feed/feed.component';
 import { ProfileComponent } from './pages/profile/profile.component';
+import { LoginComponent } from './pages/login/login.component';
 
 
 export const routes: Routes = [
@@ -22,8 +23,9 @@ export const routes: Routes = [
   { path: 'friends', component: FriendsComponent },
   { path: 'friends/new', component: FriendsDetailComponent },      // <--- Add this
   { path: 'friends/:id', component: FriendsDetailComponent },      // <--- And this
-  { path: '**', redirectTo: '/home' },
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
+  { path: '**', redirectTo: '/login' },
+  { path: '', redirectTo: '/login', pathMatch: 'full' },
 ];
 // ...existing code...
 

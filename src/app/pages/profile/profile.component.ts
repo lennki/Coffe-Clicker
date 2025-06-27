@@ -4,6 +4,7 @@ import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { TitleComponent } from "../../components/title/title.component";
 import { MatTableModule } from '@angular/material/table';
 import { FormsModule } from '@angular/forms';
+import { DataService } from '../../services/data.service';
 
 @Component({
   
@@ -13,7 +14,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './profile.component.css'
 })
 export class ProfileComponent {
-  firstName: string = 'Ella';
+  firstName: string = '';
   lastName: string = 'Bella';
   email: string = 'test@mail.de';
   birthdate: Date = new Date(2005, 0, 5);
@@ -26,4 +27,16 @@ export class ProfileComponent {
   editBio(): void {
     console.log('Editing bio');
   }
+  constructor(private dataService: DataService) {}
+
+  async ngOnInit() {
+    const users = await this.dataService.getUsers();
+    console.log(users);
+    const user = await this.dataService.getUserById(1);
+    if (user) {
+      this.firstName = user.first_name;
+    }
+  }
 }
+
+

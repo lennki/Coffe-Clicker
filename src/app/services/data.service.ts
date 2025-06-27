@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { IUser } from '../interfaces/user-interface';
+import { supabase } from './supabase.client';
 
 
 
@@ -10,23 +11,30 @@ import { IUser } from '../interfaces/user-interface';
   providedIn: 'root'
 })
 export class DataService {
+  public baseUrl: string = 'https://supa-coffee.pr.holz-edv.de/';
+  constructor() {}
 
-   baseUrl = 'http://192.168.0.209:8000';
-  constructor(private http: HttpClient) {}
-
-  getUsers(): Observable<IUser[]> {
-    return this.http.get<IUser[]>(`${this.baseUrl}/users`);
+  async getUsers() {
+    const { data, error } = await supabase.from('users').select('*');
+    if (error) throw error;
+    return data;
   }
 
-  postUser(user: IUser): Observable<IUser> {
-    return this.http.post<IUser>(`${this.baseUrl}/users`, user);
+  async getUserById(id: number) {
+    const { data, error } = await supabase.from('users').select('*').eq('id', id).single();
+    if (error) throw error;
+    return data;
   }
 
-  getUserById(id: number): Observable<IUser> {
-  return this.http.get<IUser>(`${this.baseUrl}/users/${id}`);
-}
+  async insertUser(user: any) {
+    const { data, error } = await supabase.from('users').insert([user]);
+    if (error) throw error;
+    return data;
+  }
 
-patchUser(user: IUser): Observable<IUser> {
-  return this.http.patch<IUser>(`${this.baseUrl}/users/${user.id}`, user);
-}
+  async updateUser(user: any) {
+    const { data, error } = await supabase.from('users').update(user).eq('id', user.id);
+    if (error) throw error;
+    return data;
+  }
 }
