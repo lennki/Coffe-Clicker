@@ -13,8 +13,8 @@ import { IUser } from '../../../interfaces/user-interface';
   styleUrls: ['./friends-detail.component.scss']
 })
 export class FriendsDetailComponent {
-  user: IUser = { id: 0, first_name: '', last_name: '', email: '', password: '' };
-  isEdit = false;
+  // user: IUser = { user_id: 0, first_name: '', last_name: '', email: '', password: '' };
+  // isEdit = false;
 
   // constructor(
   //   private dataService: DataService,

@@ -7,6 +7,8 @@ import { FormsModule } from '@angular/forms';
 import { DataService } from '../../services/data.service';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
+import { UserService } from '../../services/user.service';
+import { IUser } from '../../interfaces/user-interface';
 
 @Component({
   
@@ -17,28 +19,63 @@ import { Router } from '@angular/router';
 })
 export class ProfileComponent {
   firstName: string = '';
-  lastName: string = 'Bella';
-  email: string = 'test@mail.de';
-  birthdate: Date = new Date(2005, 0, 5);
-  bio: string = 'nachts ist kälter als draußen';
+  lastName: string = '';
+  birthday: Date = new Date();
+  bio: string = '';
   profileImageUrl: string = "assets/images/profile_picture.png";
   coffeeTypes = ['Espresso', 'Cappuccino', 'Latte Macchiato', 'Americano'];
-  favoriteCoffee = this.coffeeTypes[0];
+  favoriteCoffee = '';
   profilePictureUrl?: string = undefined; // oder setze sie auf einen Bild-URL, wenn vorhanden
+  error?: string;
 
   editBio(): void {
     console.log('Editing bio');
   }
-  constructor(private dataService: DataService, private auth: AuthService, private router: Router) {}
+  constructor(private userService: UserService, private auth: AuthService, private router: Router) {}
+
+  // async ngOnInit() {
+  //   const { data } = await this.auth.getUser();
+  //   const userId = data.user?.id;
+  //   console.log('User ID: ', userId);
+  //   if (userId) {
+  //     const user = await this.profileService.getProfileByUserId(userId);
+  //     console.log('User: ', user);
+  //     if (user) {
+  //       this.firstName = user.first_name;
+  //       this.lastName = user.last_name;
+  //       this.birthdate = new Date(user.birthdate);
+  //       this.bio = user.bio;
+  //       this.favoriteCoffee = user.favorite_coffee;
+  //       this.profilePictureUrl = user.profile_picture_url;
+  //     }
+  //   }
+  // }
 
   async ngOnInit() {
-    const users = await this.dataService.getUsers();
-    console.log(users);
-    const user = await this.dataService.getUserById(1);
-    if (user) {
-      this.firstName = user.first_name;
+  try {
+    const { data } = await this.auth.getUser();
+    const userId = data.user?.id;
+    if (userId) {
+      this.userService.getUserById(userId).subscribe({
+        next: (user) => {
+          if (user) {
+            this.firstName = user.first_name;
+            this.lastName = user.last_name;
+            this.birthday = new Date(user.birthday);
+            this.bio = user.profile_text;
+            this.favoriteCoffee = user.fav_coffee;
+            // this.profilePictureUrl = user.profile_picture_url;
+          }
+        },
+        error: (err) => {
+          this.error = 'Fehler beim Laden des Profils!';
+        }
+      });
     }
+  } catch (err) {
+    this.error = 'Fehler beim Laden des Benutzers!';
   }
+}
 
   async logout() {
   await this.auth.signOut();
