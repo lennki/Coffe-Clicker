@@ -4,9 +4,9 @@ import { MatTableModule } from '@angular/material/table';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { ToolbarComponent } from "../../components/toolbar/toolbar.component";
 import { CommonModule } from '@angular/common';
-import { DataService } from '../../services/data.service';
 import { RouterModule } from '@angular/router';
-import { IUser } from '../../interfaces/user-interface';
+import { IFriends } from '../../interfaces/friends-interface';
+import { FriendsService } from '../../services/friends.service';
 
 @Component({
   selector: 'app-friends',
@@ -23,18 +23,27 @@ import { IUser } from '../../interfaces/user-interface';
   ]
 })
 export class FriendsComponent implements OnInit {
-  users: IUser[] = [];
+  friends: IFriends[] = [];
   displayedColumns: string[] = ['name', 'description', 'edit', 'password'];
+  loading = true;
+  error?: string;
 
-  constructor(private dataService: DataService) {}
+  constructor(private friendsService: FriendsService) {}
 
   ngOnInit(): void {
-    // this.dataService.getUsers().subscribe(users => {
-    //   this.users = users;
-    // });
+    this.friendsService.getFriends().subscribe({
+      next: (data) => {
+        this.friends = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = 'Fehler beim Laden der Freunde!';
+        this.loading = false;
+      }
+    });
   }
 
-  editFriend(friend: any): void {
+  editFriend(friend: IFriends): void {
     console.log('Editing friend:', friend);
   }
 }
