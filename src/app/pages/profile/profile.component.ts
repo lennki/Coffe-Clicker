@@ -5,6 +5,8 @@ import { TitleComponent } from "../../components/title/title.component";
 import { MatTableModule } from '@angular/material/table';
 import { FormsModule } from '@angular/forms';
 import { DataService } from '../../services/data.service';
+import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   
@@ -27,7 +29,7 @@ export class ProfileComponent {
   editBio(): void {
     console.log('Editing bio');
   }
-  constructor(private dataService: DataService) {}
+  constructor(private dataService: DataService, private auth: AuthService, private router: Router) {}
 
   async ngOnInit() {
     const users = await this.dataService.getUsers();
@@ -37,6 +39,11 @@ export class ProfileComponent {
       this.firstName = user.first_name;
     }
   }
+
+  async logout() {
+  await this.auth.signOut();
+  this.router.navigate(['/login']);
+}
 }
 
 
