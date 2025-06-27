@@ -1,0 +1,115 @@
+.achievements-container {
+  max-width: 600px;
+  margin: 2.5rem auto;
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffe0b2 100%);
+  border-radius: 18px;
+  box-shadow: 0 4px 24px #0002;
+  padding: 2.2rem 1.5rem 2.5rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.achievements-title {
+  text-align: center;
+  color: #ff9800;
+  margin-bottom: 1.5rem;
+  font-size: 1.5em;
+  letter-spacing: 0.5px;
+}
+
+.achievements-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+}
+
+.achievement-item {
+  background: #fff;
+  border-radius: 10px;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 1px 6px #0001;
+  padding: 1.2rem 1.5rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.achievement-item:hover {
+  box-shadow: 0 4px 16px #ffb30033;
+  transform: scale(1.01);
+}
+
+.achievement-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.achievement-header h3 {
+  color: #ff9800;
+  font-size: 1.15em;
+  margin: 0;
+  font-weight: 700;
+}
+
+.achievement-date {
+  color: #bdbdbd;
+  font-size: 0.98em;
+  font-weight: 500;
+}
+
+.achievement-description {
+  color: #333;
+  margin: 0;
+  font-size: 1.07em;
+}
+
+.achievement-locked {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+.achievements-empty {
+  text-align: center;
+  color: #bdbdbd;
+  font-size: 1.1em;
+  margin-top: 1.5rem;
+}
+
+.toggle-btn,
+.highlight-btn {
+  background: linear-gradient(90deg, #ff9800 0%, #ffd54f 100%);
+  color: #fff;
+  font-weight: bold;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 32px;
+  font-size: 1.15em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px #ffb30033;
+  margin: 0 auto 2rem auto;
+  display: block;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.toggle-btn:hover,
+.highlight-btn:hover {
+  background: linear-gradient(90deg, #ffa726 0%, #ffe082 100%);
+  color: #ff9800;
+  transform: scale(1.04);
+  box-shadow: 0 8px 24px #ffb30055;
+}
+
+@media (max-width: 600px) {
+  .achievements-container {
+    padding: 1.2rem 0.3rem;
+  }
+  .achievement-item {
+    padding: 0.8rem 0.7rem;
+    font-size: 0.99em;
+  }
+  .achievements-title {
+    font-size: 1.15em;
+  }
+}
