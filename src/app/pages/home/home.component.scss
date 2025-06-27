@@ -1,0 +1,66 @@
+.coffee-home-container {
+  max-width: 500px;
+  margin: 2rem auto;
+  background: #fffbe7;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px #0002;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.info-text {
+  font-size: 1.3rem;
+  color: #795548;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.coffee-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px #0002;
+  padding: 1.5rem;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.coffee-image {
+  max-width: 160px;
+  height: auto;
+  margin: 0 auto 1rem auto;
+  display: block;
+}
+
+.coffee-count {
+  background: #ffecb3;
+  color: #3e2723;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1.6rem;
+  box-shadow: 0 1px 4px #0001;
+  display: inline-block;
+}
+
+/* Single button row */
+.button-row-single {
+  display: flex;
+  justify-content: center;
+}
+
+.button-row-single button {
+  background: #ffecb3;
+  border: 1px solid #ffe082;
+  color: #795548;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.button-row-single button:hover {
+  background: #ffe0b2;
+  box-shadow: 0 2px 6px #0002;
+}

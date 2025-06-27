@@ -1,23 +1,16 @@
-<app-toolbar [title]="'Home'"></app-toolbar>
-
-<div class="container py-4">
-  <div class="text-center mb-4">
-    <h1>Welcome to Coffee Clicker</h1>
-    <p>Track your coffee consumption and stats here!</p>
+<div class="coffee-home-container">
+  <div class="info-text">
+    {{ infoText }}
   </div>
 
-  <div class="row mb-4">
-    <div class="col-md-4" *ngFor="let stat of stats">
-      <div class="card text-center">
-        <div class="card-body">
-          <h3 class="card-title">{{ stat.title }}</h3>
-          <p class="card-text">{{ stat.value }}</p>
-        </div>
-      </div>
+  <div class="coffee-card">
+    <img [src]="coffeeImage" alt="Coffee Cup" class="coffee-image" />
+    <div class="coffee-count">
+      {{ coffeeCount?.coffee_count ?? 0 }}
     </div>
   </div>
 
-  <div class="text-center">
-    <button class="btn btn-accent" (click)="brewCoffee()">Click to Brew Coffee</button>
+  <div class="button-row-single">
+    <button (click)="addCoffee()">+</button>
   </div>
 </div>
