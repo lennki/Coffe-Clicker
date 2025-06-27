@@ -21,7 +21,7 @@ export class DataService {
   }
 
   async getUserById(id: number) {
-    const { data, error } = await supabase.from('users').select('*').eq('id', id).single();
+    const { data, error } = await supabase.from('users').select('*').eq('user_id', id).single();
     if (error) throw error;
     return data;
   }

@@ -7,6 +7,8 @@ import { FormsModule } from '@angular/forms';
 import { DataService } from '../../services/data.service';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
+import { UserService } from '../../services/user.service';
+import { CoffeeService } from '../../services/coffee.service';
 
 @Component({
   
@@ -17,33 +19,57 @@ import { Router } from '@angular/router';
 })
 export class ProfileComponent {
   firstName: string = '';
-  lastName: string = 'Bella';
-  email: string = 'test@mail.de';
-  birthdate: Date = new Date(2005, 0, 5);
-  bio: string = 'nachts ist kälter als draußen';
+  lastName: string = '';
+  birthday: Date = new Date();
+  bio: string = '';
   profileImageUrl: string = "assets/images/profile_picture.png";
-  coffeeTypes = ['Espresso', 'Cappuccino', 'Latte Macchiato', 'Americano'];
-  favoriteCoffee = this.coffeeTypes[0];
+  coffeeTypes: string[] = [];
+  favoriteCoffee = '';
   profilePictureUrl?: string = undefined; // oder setze sie auf einen Bild-URL, wenn vorhanden
+  error?: string;
 
   editBio(): void {
     console.log('Editing bio');
   }
-  constructor(private dataService: DataService, private auth: AuthService, private router: Router) {}
+  constructor(private userService: UserService, private auth: AuthService, private router: Router, private coffeeService: CoffeeService) {}
 
   async ngOnInit() {
-    const users = await this.dataService.getUsers();
-    console.log(users);
-    const user = await this.dataService.getUserById(1);
-    if (user) {
-      this.firstName = user.first_name;
+    try {
+      this.coffeeService.getCoffeeTypes().subscribe({
+        next: (types) => {
+          this.coffeeTypes = types;
+        },
+        error: () => {
+          this.error = 'Fehler beim Laden der Kaffeesorten!';
+        }
+      });
+
+      const { data } = await this.auth.getUser();
+      const userId = data.user?.id;
+      if (userId) {
+        this.userService.getUserById(userId).subscribe({
+          next: (user) => {
+            if (user) {
+              this.firstName = user.first_name;
+              this.lastName = user.last_name;
+              this.birthday = new Date(user.birthday);
+              this.bio = user.profile_text;
+              this.favoriteCoffee = user.fav_coffee;
+              // this.profilePictureUrl = user.profile_picture_url;
+            }
+          },
+          error: (err) => {
+            this.error = 'Fehler beim Laden des Profils!';
+          }
+        });
+      }
+    } catch (err) {
+      this.error = 'Fehler beim Laden des Benutzers!';
     }
   }
 
   async logout() {
-  await this.auth.signOut();
-  this.router.navigate(['/login']);
+    await this.auth.signOut();
+    this.router.navigate(['/login']);
+  }
 }
-}
-
-

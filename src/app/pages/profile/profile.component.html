@@ -21,20 +21,16 @@
     <table>
       <tbody>
         <tr>
-          <th>Vorname</th>
+          <th>First Name</th>
           <td>{{ firstName }}</td>
         </tr>
         <tr>
-          <th>Nachname</th>
+          <th>Last Name</th>
           <td>{{ lastName }}</td>
         </tr>
         <tr>
-          <th>E-Mail</th>
-          <td>{{ email }}</td>
-        </tr>
-        <tr>
-          <th>Geburtstag</th>
-          <td>{{ birthdate | date: 'dd.MM.yyyy' }}</td>
+          <th>Birthday</th>
+          <td>{{ birthday | date: 'dd.MM.yyyy' }}</td>
         </tr>
         <tr>
           <th>Bio</th>
@@ -43,7 +39,7 @@
           </td>
         </tr>
         <tr>
-          <th>Lieblingskaffee</th>
+          <th>Favorite Coffee</th>
           <td>
             <select [(ngModel)]="favoriteCoffee" class="profile-coffee">
               <option *ngFor="let sorte of coffeeTypes" [value]="sorte">{{ sorte }}</option>

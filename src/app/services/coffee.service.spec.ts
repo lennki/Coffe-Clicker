@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { FriendService } from './friend.service';
+import { CoffeeService } from './coffee.service';
 
-describe('FriendService', () => {
-  let service: FriendService;
+describe('CoffeeService', () => {
+  let service: CoffeeService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(FriendService);
+    service = TestBed.inject(CoffeeService);
   });
 
   it('should be created', () => {

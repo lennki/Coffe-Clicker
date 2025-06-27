@@ -1,4 +1,6 @@
 export interface IFriends {
-    // TODO: insert params
-     id: number
+  user_id: number;
+  first_name: string;
+  last_name: string;
+  // ggf. weitere Felder
 }

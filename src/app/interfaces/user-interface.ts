@@ -1,7 +1,10 @@
 export interface IUser {
-  id: number;
+  user_id: number;
   first_name: string;
   last_name: string;
   email: string;
   password: string;
+  profile_text: string;
+  birthday: Date;
+  fav_coffee: string;
 }
