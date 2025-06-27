@@ -1,5 +1,5 @@
 <div class="profile-container">
-  <div *ngIf="loading" class="profile-loading">Lade Freund...</div>
+  <div *ngIf="loading" class="profile-loading">Loading friend...</div>
   <div *ngIf="error" class="profile-error">{{ error }}</div>
   <div *ngIf="!loading && friend">
     <div class="profile-picture-section">
@@ -21,15 +21,15 @@
       <table>
         <tbody>
           <tr>
-            <th>Vorname</th>
+            <th>First Name</th>
             <td>{{ friend.first_name }}</td>
           </tr>
           <tr>
-            <th>Nachname</th>
+            <th>Last Name</th>
             <td>{{ friend.last_name }}</td>
           </tr>
           <tr *ngIf="friend.birthday">
-            <th>Geburtstag</th>
+            <th>Birthday</th>
             <td>{{ friend.birthday | date: 'dd.MM.yyyy' }}</td>
           </tr>
           <tr *ngIf="friend.profile_text">
@@ -39,7 +39,7 @@
             </td>
           </tr>
           <tr *ngIf="friend.fav_coffee">
-            <th>Lieblingskaffee</th>
+            <th>Favorite Coffee</th>
             <td>{{ friend.fav_coffee }}</td>
           </tr>
         </tbody>
