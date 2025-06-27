@@ -35,7 +35,7 @@
           <tr *ngIf="friend.profile_text">
             <th>Bio</th>
             <td>
-              <textarea class="profile-bio" [readonly]="true">{{ friend.profile_text }}</textarea>
+              <div class="profile-bio">{{ friend.profile_text }}</div>
             </td>
           </tr>
           <tr *ngIf="friend.fav_coffee">
