@@ -1,0 +1,51 @@
+<div class="stats-container">
+
+  <div class="card-section">
+    <h3>Statistics</h3>
+    <div class="info-row">
+      <span class="label">First Name:</span>
+      <span class="value">{{ user?.first_name }}</span>
+    </div>
+    <div class="info-row">
+      <span class="label">Last Name:</span>
+      <span class="value">{{ user?.last_name }}</span>
+    </div>
+    <div class="info-row">
+      <span class="label">E-Mail:</span>
+      <span class="value">{{ user?.email }}</span>
+    </div>
+  </div>
+
+  <div class="card-section">
+    <h3>Favorite Coffees</h3>
+    <div *ngFor="let coffee of favoriteCoffees" class="coffee-entry">
+  <div class="coffee-title">{{ coffee.name }}</div>
+  <div>
+    <span class="label">Total Count:</span>
+    <span class="value">{{ coffee.total_count }}</span>
+  </div>
+  <div>
+    <span class="label">Today:</span>
+    <span class="value">{{ coffee.daily_count }}</span>
+  </div>
+</div>
+    <ng-template #noCoffees>
+      <div class="text-muted">No favorite coffees found.</div>
+    </ng-template>
+  </div>
+
+  <div class="card-section">
+    <div class="info-row">
+      <span class="label large">Total Today Count:</span>
+      <span class="value large">{{ totalTodayCount }}</span>
+    </div>
+    <div class="info-row">
+      <span class="label large">Total All Time Count:</span>
+      <span class="value large">{{ totalAllTimeCount }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger mt-3">
+    {{ error }}
+  </div>
+</div>

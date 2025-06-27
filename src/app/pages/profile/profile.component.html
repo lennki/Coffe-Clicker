@@ -1,0 +1,54 @@
+
+<div class="profile-picture-section" style="margin-top: 2.5rem;">
+
+  <ng-container *ngIf="profilePicture; else placeholderIcon">
+    <img [src]="getAvatarUrl(profilePicture)" alt="Profile Picture" class="profile-picture">
+  </ng-container>
+  <ng-template #placeholderIcon>
+    <div class="profile-picture placeholder-icon">
+      <svg width="60" height="60" viewBox="0 0 24 24" fill="#ffb300" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="8" r="4" fill="#ffe082"/>
+        <ellipse cx="12" cy="17" rx="7" ry="5" fill="#ffe082"/>
+        <circle cx="12" cy="8" r="4" stroke="#ffb300" stroke-width="1.5" fill="none"/>
+        <ellipse cx="12" cy="17" rx="7" ry="5" stroke="#ffb300" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+  </ng-template>
+
+  <div class="profile-details">
+    <table>
+      <tbody>
+        <tr>
+          <th>First Name</th>
+          <td>{{ firstName }}</td>
+        </tr>
+        <tr>
+          <th>Last Name</th>
+          <td>{{ lastName }}</td>
+        </tr>
+        <tr>
+          <th>Birthday</th>
+          <td>{{ birthday | date: 'dd.MM.yyyy' }}</td>
+        </tr>
+        <tr>
+          <th>Bio</th>
+          <td>
+            <textarea [(ngModel)]="bio" class="profile-bio"></textarea>
+          </td>
+        </tr>
+        <tr>
+          <th>Favorite Coffee</th>
+          <td>
+            <select [(ngModel)]="favoriteCoffeeId" class="profile-coffee">
+              <option *ngFor="let sorte of coffeeTypes" [value]="sorte.id">{{ sorte.name }}</option>
+            </select>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="profile-buttons">
+      <button class="update-btn" (click)="updateProfile()">Update Profile</button>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</div>

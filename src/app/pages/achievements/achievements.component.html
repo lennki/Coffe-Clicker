@@ -1,0 +1,43 @@
+<div class="achievements-container">
+  <div *ngIf="loading" class="achievements-loading">Loading achievements...</div>
+  <div *ngIf="error" class="achievements-error">{{ error }}</div>
+
+  <button (click)="toggleShowAll()" *ngIf="!loading && !error" class="toggle-btn highlight-btn">
+    {{ showAll ? 'Show only my achievements' : 'Show all achievements' }}
+  </button>
+
+  <div *ngIf="!showAll && !loading && !error">
+    <h2 class="achievements-title">Your Achievements</h2>
+    <ul class="achievements-list">
+      <li *ngFor="let achievement of achievements" class="achievement-item">
+        <div class="achievement-header">
+          <h3>{{ achievement.title }}</h3>
+          <span class="achievement-date">
+            {{ achievement.created_at | date:'dd.MM.yyyy' }}
+          </span>
+        </div>
+        <p class="achievement-description">{{ achievement.description }}</p>
+      </li>
+    </ul>
+    <div *ngIf="achievements.length === 0">
+      <p class="achievements-empty">You don't have any achievements yet.</p>
+    </div>
+  </div>
+
+  <div *ngIf="showAll && !loading && !error">
+    <h2 class="achievements-title">All Achievements</h2>
+    <ul class="achievements-list">
+      <li *ngFor="let achievement of allAchievements"
+          class="achievement-item"
+          [class.achievement-locked]="!hasAchievement(achievement)">
+        <div class="achievement-header">
+          <h3>{{ achievement.title }}</h3>
+          <span *ngIf="hasAchievement(achievement)" class="achievement-date">
+            {{ achievement.created_at | date:'dd.MM.yyyy' }}
+          </span>
+        </div>
+        <p class="achievement-description">{{ achievement.description }}</p>
+      </li>
+    </ul>
+  </div>
+</div>

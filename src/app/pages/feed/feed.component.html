@@ -1,0 +1,7 @@
+<div class="feed-container">
+  <h2>Live Feed</h2>
+  <div *ngFor="let feed of feeds" class="feed-event">
+    <span class="timestamp">{{ feed.timeString }}</span>
+    <span>{{ feed.message }}</span>
+  </div>
+</div>

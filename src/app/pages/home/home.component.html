@@ -1,0 +1,16 @@
+<div class="coffee-home-container">
+  <div class="info-text">
+    {{ infoText }}
+  </div>
+
+  <div class="coffee-card">
+    <img [src]="coffeeImage" alt="Coffee Cup" class="coffee-image" />
+    <div class="coffee-count">
+      {{ coffeeCount?.coffee_count ?? 0 }}
+    </div>
+  </div>
+
+  <div class="button-row-single">
+    <button (click)="addCoffee()">+</button>
+  </div>
+</div>

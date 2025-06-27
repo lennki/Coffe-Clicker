@@ -1,0 +1,66 @@
+.stats-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #fffbe7;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px #0002;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.card-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 6px #0001;
+}
+
+.card-section h3 {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #5d4037;
+  margin-bottom: 1rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.label {
+  font-weight: 600;
+  color: #6d4c41;
+  min-width: 120px;
+}
+
+.value {
+  color: #3e2723;
+}
+
+.large {
+  font-size: 1.2rem;
+}
+
+.coffee-entry {
+  background: #fffde7;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px #0001;
+}
+
+.coffee-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #5d4037;
+  margin-bottom: 0.5rem;
+}
+
+.coffee-detail {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}

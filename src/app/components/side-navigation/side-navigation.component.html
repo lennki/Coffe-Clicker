@@ -1,0 +1,36 @@
+<mat-sidenav-container class="sidenav-container" style="min-height: 100vh; background: linear-gradient(135deg, #f5f7fa 0%, #ffe0b2 100%);">
+  <mat-sidenav #sidenav mode="side" opened class="sidenav" style="background: #fffde7; box-shadow: 2px 0 16px #ffb30022;">
+    <mat-toolbar color="primary" class="sidenav-header" style="background: linear-gradient(90deg, #ff9800 0%, #ffd54f 100%); color: #fff; font-weight: bold; font-size: 1.3em; letter-spacing: 1px;">
+      Coffee Clicker
+    </mat-toolbar>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/home" routerLinkActive="active-link" style="border-radius: 12px; margin: 6px 0;">
+        <mat-icon style="color: #ff9800;">home</mat-icon>
+        <span style="color: #333; font-weight: 500;">Home</span>
+      </a>
+      <a mat-list-item routerLink="/feed" routerLinkActive="active-link" style="border-radius: 12px; margin: 6px 0;">
+        <mat-icon style="color: #ff9800;">info</mat-icon>
+        <span style="color: #333; font-weight: 500;">Feed</span>
+      </a>
+      <a mat-list-item routerLink="/stats" routerLinkActive="active-link" style="border-radius: 12px; margin: 6px 0;">
+        <mat-icon style="color: #ff9800;">bar_chart</mat-icon>
+        <span style="color: #333; font-weight: 500;">Stats</span>
+      </a>
+      <a mat-list-item routerLink="/achievements" routerLinkActive="active-link" style="border-radius: 12px; margin: 6px 0;">
+        <mat-icon style="color: #ff9800;">emoji_events</mat-icon>
+        <span style="color: #333; font-weight: 500;">Achievements</span>
+      </a>
+      <a mat-list-item routerLink="/friends" routerLinkActive="active-link" style="border-radius: 12px; margin: 6px 0;">
+        <mat-icon style="color: #ff9800;">group</mat-icon>
+        <span style="color: #333; font-weight: 500;">Friends</span>
+      </a>
+      <a mat-list-item routerLink="/profile" routerLinkActive="active-link" style="border-radius: 12px; margin: 6px 0;">
+        <mat-icon style="color: #ff9800;">account_circle</mat-icon>
+        <span style="color: #333; font-weight: 500;">Profile</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content style="background: transparent;">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
