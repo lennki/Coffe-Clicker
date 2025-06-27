@@ -52,18 +52,18 @@ export class HomeComponent {
 
   this.userService.getUserBiograpy(this.userId).subscribe({
     next: (biography) => {
-      const coffee_id = biography?.fav_coffee;
+      const coffee_id = biography?.fav_coffee_id; 
       if (!coffee_id) {
         this.error = 'Kein Lieblingskaffee gefunden!';
         this.loading = false;
         return;
       }
 
-      this.homeService.addCoffeeForUser(this.userId!, coffee_id).subscribe({
+      this.homeService.addCoffeeForUser(this.userId!, coffee_id.toString()).subscribe({
         next: (logEntry) => {
           this.homeService.getDailyCoffeeForUser(this.userId!).subscribe({
             next: (data) => {
-              this.coffeeCount = data;
+              this.coffeeCount = data;  
               this.loading = false;
             },
             error: (err) => {
