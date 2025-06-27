@@ -8,7 +8,6 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../services/user.service';
 import { CoffeeService } from '../../services/coffee.service';
-import { SupabaseClient } from '@supabase/supabase-js';
 import { supabaseUrl } from '../../services/supabase.client';
 
 @Component({

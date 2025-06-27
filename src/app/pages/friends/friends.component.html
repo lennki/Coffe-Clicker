@@ -12,6 +12,17 @@
     <tbody>
       <tr *ngFor="let friend of friends">
         <td>
+          <!-- <ng-container *ngIf="profile_views.profile_picture else placeholderIcon">
+            <img [src]="getAvatarUrl(profilePicture)" alt="Profile Picture" class="profile-picture">
+          </ng-container>
+          <ng-template #placeholderIcon>
+            <div class="profile-picture placeholder-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffe082" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="8" r="5" stroke="#ffb300" stroke-width="1.5" fill="#ffe082"/>
+                <ellipse cx="12" cy="18" rx="8" ry="4" stroke="#ffb300" stroke-width="1.5" fill="#fffde7"/>
+              </svg>
+            </div>
+          </ng-template> -->
           <div class="avatar">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffe082" xmlns="http://www.w3.org/2000/svg">
               <circle cx="12" cy="8" r="5" stroke="#ffb300" stroke-width="1.5" fill="#ffe082"/>
