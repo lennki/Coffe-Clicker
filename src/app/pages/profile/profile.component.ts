@@ -37,7 +37,7 @@ export class ProfileComponent {
     try {
       this.coffeeService.getCoffeeTypes().subscribe({
         next: (types) => {
-          this.coffeeTypes = types.map((name: string, idx: number) => ({ id: idx + 1, name }));
+          this.coffeeTypes = types; 
         },
         error: () => {
           this.error = 'Fehler beim Laden der Kaffeesorten!';
